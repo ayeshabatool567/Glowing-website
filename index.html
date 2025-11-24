@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en" data-layout="grid" data-theme="rosy" data-modules="services,products,newsletter">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glowing - Premium Beauty & Skincare Products Online</title>
+    <meta name="description" content="Discover premium makeup and skincare products at Glowing. Professional beauty consultations, makeup application services, and workshops. Shop lipsticks, foundations, eyeshadows and more.">
+    <meta property="og:title" content="Glowing - Premium Beauty & Skincare Products">
+    <meta property="og:description" content="Transform your beauty routine with our premium makeup and skincare collection. Expert consultations and workshops available.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://glowing.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://glowing.com">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Glowing - Premium Beauty & Skincare",
+        "description": "Premium makeup and skincare products with professional beauty services",
+        "url": "https://glowing.com"
+    }
+    </script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .bg-primary { background-color: #fff8f8; }
+        .text-accent { color: #e85d8b; }
+        .bg-accent { background-color: #e85d8b; }
+        .hover-accent:hover { background-color: #d14d7a; }
+        .overlay { background: rgba(255, 248, 248, 0.85); }
+        .product-overlay { background: rgba(232, 93, 139, 0.9); }
+        .slider-container { position: relative; overflow: hidden; }
+        .slider-track { display: flex; transition: transform 0.5s ease; }
+        .slider-slide { min-width: 100%; }
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            position: relative;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="bg-primary text-gray-800">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between" role="navigation" aria-label="Main navigation">
+            <div class="text-2xl font-bold text-accent">Glowing</div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#hero" class="hover:text-accent transition-colors">Home</a>
+                <div class="relative group">
+                    <button class="hover:text-accent transition-colors flex items-center" aria-haspopup="true" aria-expanded="false">
+                        Services <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                        <a href="#services" class="block px-4 py-2 hover:bg-gray-50">Skincare Consultation</a>
+                        <a href="#services" class="block px-4 py-2 hover:bg-gray-50">Makeup Application</a>
+                        <a href="#services" class="block px-4 py-2 hover:bg-gray-50">Beauty Workshops</a>
+                    </div>
+                </div>
+                <a href="#contact" class="hover:text-accent transition-colors">Contact Us</a>
+                <a href="#about" class="hover:text-accent transition-colors">About</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button id="searchBtn" class="p-2 hover:text-accent transition-colors" aria-label="Search products">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <button id="favoritesBtn" class="p-2 hover:text-accent transition-colors relative" aria-label="View favorites">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span id="favCount" class="absolute -top-1 -right-1 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                </button>
+                <button id="cartBtn" class="p-2 hover:text-accent transition-colors relative" aria-label="View cart">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                </button>
+                <div class="relative group">
+                    <button id="profileBtn" class="p-2 hover:text-accent transition-colors" aria-label="Profile">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </button>
+                    <div class="absolute top-full right-0 mt-2 w-48 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                        <button id="signInBtn" class="block w-full text-left px-4 py-2 hover:bg-gray-50">Sign In</button>
+                        <button id="signUpBtn" class="block w-full text-left px-4 py-2 hover:bg-gray-50">Sign Up</button>
+                        <div id="userMenu" class="hidden">
+                            <div class="px-4 py-2 border-b text-sm text-gray-600">Welcome, <span id="userName"></span></div>
+                            <button id="logoutBtn" class="block w-full text-left px-4 py-2 hover:bg-gray-50">Logout</button>
+                        </div>
+                    </div>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden p-2 hover:text-accent transition-colors" aria-label="Toggle menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <div id="mobileMenu" class="md:hidden bg-white border-t hidden">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#hero" class="block py-2 hover:text-accent">Home</a>
+                <a href="#services" class="block py-2 hover:text-accent">Services</a>
+                <a href="#contact" class="block py-2 hover:text-accent">Contact Us</a>
+                <a href="#about" class="block py-2 hover:text-accent">About</a>
+            </div>
+        </div>
+        
+        <div id="searchBar" class="bg-white border-t px-4 py-3 hidden">
+            <input type="text" id="searchInput" placeholder="Search products..." class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300">
+        </div>
+    </header>
+
+    <!-- 11.11 Sale Marquee -->
+    <div class="bg-pink-500 text-white py-3 marquee">
+        <div class="marquee-content">
+            <span class="text-lg font-bold">🎉 NOW 11.11 SALE ON ALL PRODUCTS! 🎉 Up to 50% OFF Everything! Limited Time Only! 🎉 NOW 11.11 SALE ON ALL PRODUCTS! 🎉</span>
+        </div>
+    </div>
+
+    <main>
+        <section id="hero" class="relative min-h-screen flex items-center justify-center">
+            <div class="slider-container absolute inset-0">
+                <div class="slider-track" id="heroSlider">
+                    <div class="slider-slide">
+                        <img src="https://cdn.ailandingpage.ai/landingpage_io/af553cd3-741e-48d0-b433-3c7198a90ce2/af553cd3-741e-48d0-b433-3c7198a90ce2/auto-img-1/b243ce92e1_0.png" 
+                             alt="Beautiful makeup and skincare products" 
+                             class="w-full h-full object-cover block rounded-lg"
+                             width="1920" height="1080" loading="eager" decoding="async"
+                             style="aspect-ratio:1920/1080;">
+                    </div>
+                    <div class="slider-slide">
+                        <img
+                             src="https://cdn.ailandingpage.ai/landingpage_io/af553cd3-741e-48d0-b433-3c7198a90ce2/af553cd3-741e-48d0-b433-3c7198a90ce2/auto-img-2/c0df589c43_0.png"
+                             alt="Elegant beauty products display" 
+                             class="w-full h-full object-cover block rounded-lg"
+                             width="1920" height="1080" loading="lazy" decoding="async"
+                             style="aspect-ratio:1920/1080;">
+                    </div>
+                    <div class="slider-slide">
+                        <img
+                             src="https://cdn.ailandingpage.ai/landingpage_io/af553cd3-741e-48d0-b433-3c7198a90ce2/af553cd3-741e-48d0-b433-3c7198a90ce2/auto-img-3/2d937a19cf_0.png"
+                             alt="Luxurious skincare routine setup" 
+                             class="w-full h-full object-cover block rounded-lg"
+                             width="1920" height="1080" loading="lazy" decoding="async"
+                             style="aspect-ratio:1920/1080;">
+                    </div>
+                </div>
+                <div class="absolute inset-0 overlay"></div>
+                
+                <!-- Slider Controls -->
+                <button id="prevSlide" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 p-3 rounded-full transition-all">
+                    <i data-lucide="chevron-left" class="w-6 h-6 text-gray-800"></i>
+                </button>
+                <button id="nextSlide" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 p-3 rounded-full transition-all">
+                    <i data-lucide="chevron-right" class="w-6 h-6 text-gray-800"></i>
+                </button>
+                
+                <!-- Slider Dots -->
+                <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button class="slider-dot w-3 h-3 rounded-full bg-white bg-opacity-60 hover:bg-opacity-100 transition-all" data-slide="0"></button>
+                    <button class="slider-dot w-3 h-3 rounded-full bg-white bg-opacity-60 hover:bg-opacity-100 transition-all" data-slide="1"></button>
+                    <button class="slider-dot w-3 h-3 rounded-full bg-white bg-opacity-60 hover:bg-opacity-100 transition-all" data-slide="2"></button>
+                </div>
+            </div>
+            
+            <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+                <div id="heroContent">
+                    <h1 id="heroTitle" class="text-5xl md:text-7xl font-bold mb-6 text-gray-800">
+                        Glow Like Never Before ✨
+                    </h1>
+                    <p id="heroSubtitle" class="text-xl md:text-2xl mb-8 text-gray-700 font-medium">
+                        Discover our premium range of beauty and skincare products
+                    </p>
+                    <button class="bg-accent hover-accent text-white px-8 py-4 rounded-full text-lg font-semibold transform hover:scale-105 transition-all shadow-lg">
+                        Shop Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">Our Services</h2>
+                <p class="text-xl text-gray-600">Professional beauty services tailored for you</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition-all">
+                    <div class="relative w-full" style="padding-top:60%">
+                        <img src="https://cdn.ailandingpage.ai/landingpage_io/af553cd3-741e-48d0-b433-3c7198a90ce2/af553cd3-741e-48d0-b433-3c7198a90ce2/auto-img-4/9b4678e4d0_0.png" 
+                             alt="Professional skincare consultation" 
+                             class="absolute inset-0 w-full h-full object-cover block rounded-lg"
+                             width="400" height="240" loading="lazy" decoding="async"
+                             style="aspect-ratio:400/240;">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-gray-800">Skincare Consultation</h3>
+                        <p class="text-gray-600 mb-4">Get personalized skincare advice from our certified dermatologists and beauty experts.</p>
+                        <button class="text-accent font-semibold hover:underline">Learn More</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition-all">
+                    <div class="relative w-full" style="padding-top:60%">
+                        <img src="https://cdn.ailandingpage.ai/landingpage_io/af553cd3-741e-48d0-b433-3c7198a90ce2/af553cd3-741e-48d0-b433-3c7198a90ce2/auto-img-5/2b125ed2ec_0.png" 
+                             alt="Professional makeup application" 
+                             class="absolute inset-0 w-full h-full object-cover block rounded-lg"
+                             width="400" height="240" loading="lazy" decoding="async"
+                             style="aspect-ratio:400/240;">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-gray-800">Makeup Application</h3>
+                        <p class="text-gray-600 mb-4">Professional makeup services for special events, photoshoots, and everyday glamour.</p>
+                        <button class="text-accent font-semibold hover:underline">Learn More</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition-all">
+                    <div class="relative w-full" style="padding-top:60%">
+                        <img src="https://cdn.ailandingpage.ai/landingpage_io/af553cd3-741e-48d0-b433-3c7198a90ce2/af553cd3-741e-48d0-b433-3c7198a90ce2/auto-img-6/a4372f480a_0.png" 
+                             alt="Beauty workshop and training" 
+                             class="absolute inset-0 w-full h-full object-cover block rounded-lg"
+                             width="400" height="240" loading="lazy" decoding="async"
+                             style="aspect-ratio:400/240;">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-gray-800">Beauty Workshops</h3>
+                        <p class="text-gray-600 mb-4">Learn professional makeup techniques and skincare routines in our hands-on workshops.</p>
+                        <button class="text-accent font-semibold hover:underline">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4 text-gray-800">Our Products</h2>
+                    <p class="text-xl text-gray-600">Premium beauty products for every need</p>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="category-btn bg-accent text-white px-6 py-2 rounded-full font-medium" data-category="all">All Products</button>
+                    <button class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-gray-300" data-category="lipsticks">Lipsticks</button>
+                    <button class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-gray-300" data-category="foundations">Foundations</button>
+                    <button class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-gray-300" data-category="eyeshadows">Eyeshadows</button>
+                    <button class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-gray-300" data-category="skincare">Skincare</button>
+                </div>
+                
+                <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Products will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="newsletter" class="py-20 bg-gradient-to-r from-pink-100 to-rose-100">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">Stay Glowing</h2>
+                <p class="text-xl text-gray-600 mb-8">Subscribe to our newsletter for beauty tips, exclusive offers, and new product launches</p>
+                
+                <form id="newsletterForm" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" id="emailInput" placeholder="Enter your email" required 
+                           class="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    <button type="submit" class="bg-accent hover-accent text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                        Subscribe
+                    </button>
+                </form>
+                
+                <div id="newsletterMessage" class="mt-4 hidden"></div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">About Glowing</h2>
+                <p class="text-xl text-gray-600">Your trusted partner in beauty and skincare excellence</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">Our Story</h3>
+                    <p class="text-gray-600 mb-6">Founded with a passion for beauty and self-expression, Glowing has been helping people discover their unique glow for over a decade. We believe that everyone deserves to feel confident and beautiful in their own skin.</p>
+                    <p class="text-gray-600 mb-6">Our carefully curated collection features premium products from trusted brands, alongside our own exclusive formulations developed by beauty experts and dermatologists.</p>
+                    <div class="flex items-center space-x-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">10+</div>
+                            <div class="text-sm text-gray-600">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">50K+</div>
+                            <div class="text-sm text-gray-600">Happy Customers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">500+</div>
+                            <div class="text-sm text-gray-600">Products</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://cdn.ailandingpage.ai/landingpage_io/af553cd3-741e-48d0-b433-3c7198a90ce2/af553cd3-741e-48d0-b433-3c7198a90ce2/about-image/bacbab3aac_0.png" 
+                         alt="About Glowing - Beauty experts and products" 
+                         class="w-full rounded-lg shadow-lg object-cover block"
+                         width="600" height="400" loading="lazy" decoding="async"
+                         style="aspect-ratio:600/400;">
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 bg-gradient-to-br from-pink-50 to-rose-50">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4 text-gray-800">Contact Us</h2>
+                    <p class="text-xl text-gray-600">Get in touch with our beauty experts</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-12">
+                    <!-- Contact Information -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-2xl shadow-xl p-8 h-full">
+                            <h3 class="text-2xl font-semibold mb-8 text-gray-800 text-center">Get In Touch</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-accent bg-opacity-10 p-3 rounded-full flex-shrink-0">
+                                        <i data-lucide="map-pin" class="w-6 h-6 text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg mb-1">Visit Our Store</h4>
+                                        <p class="text-gray-600">123 Beauty Street<br>Glow City, GC 12345</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-accent bg-opacity-10 p-3 rounded-full flex-shrink-0">
+                                        <i data-lucide="phone" class="w-6 h-6 text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg mb-1">Call Us</h4>
+                                        <p class="text-gray-600">(555) 123-4567</p>
+                                        <p class="text-sm text-gray-500">Mon-Fri: 9AM-7PM</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-accent bg-opacity-10 p-3 rounded-full flex-shrink-0">
+                                        <i data-lucide="mail" class="w-6 h-6 text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg mb-1">Email Us</h4>
+                                        <p class="text-gray-600"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4d25282121220d2a21223a24232a632e2220">[email&#160;protected]</a></p>
+                                        <p class="text-sm text-gray-500">We reply within 24 hours</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-accent bg-opacity-10 p-3 rounded-full flex-shrink-0">
+                                        <i data-lucide="clock" class="w-6 h-6 text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg mb-1">Store Hours</h4>
+                                        <p class="text-gray-600">Mon-Fri: 9AM-7PM<br>Sat-Sun: 10AM-6PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Social Media Links -->
+                            <div class="mt-8 pt-6 border-t border-gray-200">
+                                <h4 class="font-semibold text-lg mb-4 text-center">Follow Us</h4>
+                                <div class="flex justify-center space-x-4">
+                                    <a href="#" class="bg-accent bg-opacity-10 p-3 rounded-full hover:bg-accent hover:text-white transition-colors">
+                                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="#" class="bg-accent bg-opacity-10 p-3 rounded-full hover:bg-accent hover:text-white transition-colors">
+                                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="#" class="bg-accent bg-opacity-10 p-3 rounded-full hover:bg-accent hover:text-white transition-colors">
+                                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="#" class="bg-accent bg-opacity-10 p-3 rounded-full hover:bg-accent hover:text-white transition-colors">
+                                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-2xl shadow-xl p-8">
+                            <h3 class="text-2xl font-semibold mb-6 text-gray-800">Send us a Message</h3>
+                            <form id="contactForm" class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="contactName" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                        <input type="text" id="contactName" required 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-transparent transition-all">
+                                    </div>
+                                    <div>
+                                        <label for="contactEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                        <input type="email" id="contactEmail" required 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-transparent transition-all">
+                                    </div>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="contactPhone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                        <input type="tel" id="contactPhone" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-transparent transition-all">
+                                    </div>
+                                    <div>
+                                        <label for="contactSubject" class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
+                                        <select id="contactSubject" required 
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-transparent transition-all">
+                                            <option value="">Select a subject</option>
+                                            <option value="general">General Inquiry</option>
+                                            <option value="consultation">Book Consultation</option>
+                                            <option value="workshop">Beauty Workshop</option>
+                                            <option value="product">Product Question</option>
+                                            <option value="support">Customer Support</option>
+                                            <option value="partnership">Partnership</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="contactMessage" class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                                    <textarea id="contactMessage" rows="5" required 
+                                              placeholder="Tell us how we can help you..."
+                                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-transparent transition-all resize-none"></textarea>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <input type="checkbox" id="contactConsent" required 
+                                           class="mt-1 w-4 h-4 text-accent border-gray-300 rounded focus:ring-pink-300">
+                                    <label for="contactConsent" class="text-sm text-gray-600">
+                                        I agree to receive communications from Glowing and understand that I can unsubscribe at any time.
+                                    </label>
+                                </div>
+                                <button type="submit" 
+                                        class="w-full bg-accent hover-accent text-white py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105 shadow-lg">
+                                    <i data-lucide="send" class="w-5 h-5 inline mr-2"></i>
+                                    Send Message
+                                </button>
+                            </form>
+                            <div id="contactMessage" class="mt-4 hidden"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Section -->
+                <div class="mt-16">
+                    <div class="text-center mb-12">
+                        <h3 class="text-3xl font-bold mb-4 text-gray-800">Frequently Asked Questions</h3>
+                        <p class="text-lg text-gray-600">Quick answers to common questions</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-lg mb-3 text-gray-800">How do I book a consultation?</h4>
+                            <p class="text-gray-600">You can book a consultation by calling us at (555) 123-4567 or filling out the contact form above with "Book Consultation" as the subject.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-lg mb-3 text-gray-800">Do you offer virtual consultations?</h4>
+                            <p class="text-gray-600">Yes! We offer virtual beauty consultations via video call. Perfect for personalized skincare advice from the comfort of your home.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-lg mb-3 text-gray-800">What's your return policy?</h4>
+                            <p class="text-gray-600">We offer a 30-day return policy for unopened products. Opened products can be returned within 14 days with receipt.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-lg mb-3 text-gray-800">Do you offer group workshops?</h4>
+                            <p class="text-gray-600">Absolutely! We host group beauty workshops for parties, corporate events, and special occasions. Contact us for custom packages.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-accent mb-4">Glowing</h3>
+                    <p class="text-gray-300">Your trusted partner in beauty and skincare excellence.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#hero" class="hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Services</a></li>
+                        <li><a href="#products" class="hover:text-accent transition-colors">Products</a></li>
+                        <li><a href="#about" class="hover:text-accent transition-colors">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#services" class="hover:text-accent transition-colors">Skincare Consultation</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Makeup Application</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Beauty Workshops</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="046c6168686b4463686b736d6a632a676b69">[email&#160;protected]</a></li>
+                        <li>Phone: (555) 123-4567</li>
+                        <li>Address: 123 Beauty St, Glow City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Glowing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="authTitle" class="text-2xl font-bold text-gray-800">Sign In</h3>
+                    <button id="closeAuthModal" class="p-2 hover:bg-gray-100 rounded-full">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <form id="authForm">
+                    <div class="space-y-4">
+                        <div id="nameField" class="hidden">
+                            <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="fullName" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300">
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" id="password" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300">
+                        </div>
+                    </div>
+                    <button type="submit" id="authSubmit" class="w-full bg-accent hover-accent text-white py-3 rounded-lg font-semibold mt-6">
+                        Sign In
+                    </button>
+                </form>
+                <div class="mt-4 text-center">
+                    <button id="toggleAuth" class="text-accent hover:underline">
+                        Don't have an account? Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modalTitle" class="text-2xl font-bold text-gray-800"></h3>
+                    <button id="closeModal" class="p-2 hover:bg-gray-100 rounded-full">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <img id="modalImage" src="" alt="" class="w-full h-64 object-cover rounded-lg">
+                    </div>
+                    <div>
+                        <p id="modalDescription" class="text-gray-600 mb-4"></p>
+                        <p id="modalPrice" class="text-2xl font-bold text-accent mb-4"></p>
+                        <div class="flex items-center gap-4 mb-4">
+                            <label for="quantity" class="font-medium">Quantity:</label>
+                            <div class="flex items-center border rounded-lg">
+                                <button id="decreaseQty" class="p-2 hover:bg-gray-100">-</button>
+                                <input type="number" id="quantity" value="1" min="1" class="w-16 text-center border-0 focus:outline-none">
+                                <button id="increaseQty" class="p-2 hover:bg-gray-100">+</button>
+                            </div>
+                        </div>
+                        <button id="addToCartModal" class="w-full bg-accent hover-accent text-white py-3 rounded-lg font-semibold mb-3">
+                            Add to Cart
+                        </button>
+                        <button id="addToFavModal" class="w-full border border-accent text-accent py-3 rounded-lg font-semibold hover:bg-accent hover:text-white transition-colors">
+                            Add to Favorites
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold">Shopping Cart</h3>
+                <button id="closeCart" class="p-2 hover:bg-gray-100 rounded-full">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+            <!-- Cart items will be inserted here -->
+        </div>
+        <div class="border-t p-6">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-semibold">Total:</span>
+                <span id="cartTotal" class="text-xl font-bold text-accent">$0.00</span>
+            </div>
+            <button id="checkoutBtn" class="w-full bg-accent hover-accent text-white py-3 rounded-lg font-semibold">
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-full transition-transform z-50">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Product data
+        const products = [
+            // Lipsticks
+            { id: 1, name: "Ruby Red Matte", category: "lipsticks", price: 24.99, image: "lip1.jpeg", description: "Long-lasting matte lipstick with rich pigmentation" },
+            { id: 2, name: "Rose Gold Gloss", category: "lipsticks", price: 19.99, image: "lip2.jpeg", description: "Glossy finish with subtle shimmer" },
+            { id: 3, name: "Coral Crush", category: "lipsticks", price: 22.99, image: "lip3.jpeg", description: "Vibrant coral shade perfect for summer" },
+            { id: 4, name: "Berry Bliss", category: "lipsticks", price: 26.99, image: "lip4.jpeg", description: "Deep berry tone with satin finish" },
+            { id: 5, name: "Nude Perfection", category: "lipsticks", price: 23.99, image: "lip5.jpeg", description: "Perfect nude shade for everyday wear" },
+            { id: 6, name: "Pink Paradise", category: "lipsticks", price: 21.99, image: "lip6.jpeg", description: "Soft pink with creamy texture" },
+            { id: 7, name: "Crimson Classic", category: "lipsticks", price: 25.99, image: "lip7.jpeg", description: "Timeless red shade with full coverage" },
+            
+            // Foundations
+            { id: 8, name: "Flawless Coverage", category: "foundations", price: 39.99, image: "foun1.jpeg", description: "Full coverage foundation for all skin types" },
+            { id: 9, name: "Natural Glow", category: "foundations", price: 34.99, image: "foun2.jpeg", description: "Light coverage with natural finish" },
+            { id: 10, name: "Matte Perfection", category: "foundations", price: 42.99, image: "foun3.jpeg", description: "Oil-free matte foundation" },
+            { id: 11, name: "Dewy Finish", category: "foundations", price: 37.99, image: "foun4.jpeg", description: "Hydrating foundation with dewy glow" },
+            { id: 12, name: "Long Wear Pro", category: "foundations", price: 44.99, image: "foun5.jpeg", description: "24-hour wear foundation" },
+            { id: 13, name: "Sensitive Skin", category: "foundations", price: 41.99, image: "foun6.jpeg", description: "Gentle formula for sensitive skin" },
+            { id: 14, name: "Color Match", category: "foundations", price: 38.99, image: "foun7.jpeg", description: "Adaptive color-matching technology" },
+            
+            // Eyeshadows
+            { id: 15, name: "Smoky Nights", category: "eyeshadows", price: 32.99, image: "eye1.jpeg", description: "12-shade smoky eye palette" },
+            { id: 16, name: "Golden Hour", category: "eyeshadows", price: 29.99, image: "eye2.jpeg", description: "Warm golden tones palette" },
+            { id: 17, name: "Ocean Blues", category: "eyeshadows", price: 31.99, image: "eye3.jpeg", description: "Cool blue and teal shades" },
+            { id: 18, name: "Rose Garden", category: "eyeshadows", price: 33.99, image: "eye4.jpeg", description: "Romantic pink and rose tones" },
+            { id: 19, name: "Earth Tones", category: "eyeshadows", price: 28.99, image: "eye5.jpeg", description: "Natural brown and bronze shades" },
+            { id: 20, name: "Shimmer Dreams", category: "eyeshadows", price: 35.99, image: "eye6.jpeg", description: "Glittery and metallic finishes" },
+            { id: 21, name: "Matte Classics", category: "eyeshadows", price: 27.99, image: "eye7.jpeg", description: "Essential matte eyeshadow palette" },
+            
+            // Skincare
+            { id: 22, name: "Vitamin C Serum", category: "skincare", price: 49.99, image: "s1.jpeg", description: "Brightening vitamin C serum" },
+            { id: 23, name: "Hyaluronic Moisturizer", category: "skincare", price: 45.99, image: "s2.jpeg", description: "Deep hydrating moisturizer" },
+            { id: 24, name: "Gentle Cleanser", category: "skincare", price: 24.99, image: "s3.jpeg", description: "Mild daily facial cleanser" },
+            { id: 25, name: "Retinol Night Cream", category: "skincare", price: 59.99, image: "s4.jpeg", description: "Anti-aging night treatment" },
+            { id: 26, name: "SPF 50 Sunscreen", category: "skincare", price: 29.99, image: "s5.jpeg", description: "Broad spectrum sun protection" },
+            { id: 27, name: "Exfoliating Scrub", category: "skincare", price: 32.99, image: "s6.jpeg", description: "Gentle exfoliating face scrub" },
+            { id: 28, name: "Eye Cream", category: "skincare", price: 39.99, image: "s7.jpeg", description: "Anti-aging eye treatment" }
+        ];
+
+        // Hero slide content
+        const heroSlides = [
+            {
+                title: "Glow Like Never Before ✨",
+                subtitle: "Discover our premium range of beauty and skincare products"
+            },
+            {
+                title: "Radiant Beauty Awaits 💄",
+                subtitle: "Transform your look with our professional makeup collection"
+            },
+            {
+                title: "Skincare That Cares 🌸",
+                subtitle: "Nourish your skin with our luxurious skincare essentials"
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        let currentCategory = 'all';
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let isSignUp = false;
+        let currentSlide = 0;
+        const totalSlides = 3;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            renderProducts();
+            updateCartCount();
+            updateFavCount();
+            updateUserUI();
+            initializeSlider();
+            
+            // Mobile menu toggle
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                const menu = document.getElementById('mobileMenu');
+                menu.classList.toggle('hidden');
+            });
+
+            // Search functionality
+            document.getElementById('searchBtn').addEventListener('click', function() {
+                const searchBar = document.getElementById('searchBar');
+                searchBar.classList.toggle('hidden');
+                if (!searchBar.classList.contains('hidden')) {
+                    document.getElementById('searchInput').focus();
+                }
+            });
+
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                handleSearch(query);
+            });
+
+            // Category filters
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.category-btn').forEach(b => {
+                        b.classList.remove('bg-accent', 'text-white');
+                        b.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    this.classList.add('bg-accent', 'text-white');
+                    this.classList.remove('bg-gray-200', 'text-gray-700');
+                    
+                    currentCategory = this.dataset.category;
+                    renderProducts();
+                });
+            });
+
+            // Cart sidebar
+            document.getElementById('cartBtn').addEventListener('click', function() {
+                document.getElementById('cartSidebar').classList.remove('translate-x-full');
+                renderCart();
+            });
+
+            document.getElementById('closeCart').addEventListener('click', function() {
+                document.getElementById('cartSidebar').classList.add('translate-x-full');
+            });
+
+            // Checkout button
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    showToast('Your cart is empty!');
+                    return;
+                }
+                
+                // Clear cart and show success message
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                renderCart();
+                document.getElementById('cartSidebar').classList.add('translate-x-full');
+                showToast('Order placed successfully! Thank you for your purchase.');
+            });
+
+            // Auth functionality
+            document.getElementById('signInBtn').addEventListener('click', function() {
+                isSignUp = false;
+                openAuthModal();
+            });
+
+            document.getElementById('signUpBtn').addEventListener('click', function() {
+                isSignUp = true;
+                openAuthModal();
+            });
+
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                currentUser = null;
+                localStorage.removeItem('currentUser');
+                updateUserUI();
+                showToast('Logged out successfully!');
+            });
+
+            document.getElementById('closeAuthModal').addEventListener('click', closeAuthModal);
+            document.getElementById('authModal').addEventListener('click', function(e) {
+                if (e.target === this) closeAuthModal();
+            });
+
+            document.getElementById('toggleAuth').addEventListener('click', function() {
+                isSignUp = !isSignUp;
+                updateAuthModal();
+            });
+
+            document.getElementById('authForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleAuth();
+            });
+
+            // Product modal
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('productModal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+
+            // Quantity controls
+            document.getElementById('decreaseQty').addEventListener('click', function() {
+                const qty = document.getElementById('quantity');
+                if (qty.value > 1) qty.value = parseInt(qty.value) - 1;
+            });
+
+            document.getElementById('increaseQty').addEventListener('click', function() {
+                const qty = document.getElementById('quantity');
+                qty.value = parseInt(qty.value) + 1;
+            });
+
+            // Newsletter form
+            document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('emailInput').value;
+                const message = document.getElementById('newsletterMessage');
+                
+                if (email) {
+                    message.textContent = 'Thank you for subscribing! Check your email for confirmation.';
+                    message.className = 'mt-4 text-green-600 font-medium';
+                    message.classList.remove('hidden');
+                    document.getElementById('emailInput').value = '';
+                }
+            });
+
+            // Contact form
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('contactName').value;
+                const email = document.getElementById('contactEmail').value;
+                const subject = document.getElementById('contactSubject').value;
+                const message = document.getElementById('contactMessage').value;
+                const consent = document.getElementById('contactConsent').checked;
+                
+                if (name && email && subject && message && consent) {
+                    const contactMessage = document.getElementById('contactMessage');
+                    contactMessage.textContent = 'Thank you for your message! We\'ll get back to you within 24 hours.';
+                    contactMessage.className = 'mt-4 text-green-600 font-medium';
+                    contactMessage.classList.remove('hidden');
+                    document.getElementById('contactForm').reset();
+                    showToast('Message sent successfully!');
+                }
+            });
+        });
+
+        // Search functionality with category navigation
+        function handleSearch(query) {
+            if (!query) {
+                renderProducts();
+                return;
+            }
+
+            // Check if query matches a category
+            const categories = ['lipsticks', 'foundations', 'eyeshadows', 'skincare'];
+            const matchedCategory = categories.find(cat => cat.toLowerCase().includes(query));
+            
+            if (matchedCategory) {
+                // Navigate to category
+                currentCategory = matchedCategory;
+                
+                // Update category buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('bg-accent', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                    
+                    if (btn.dataset.category === matchedCategory) {
+                        btn.classList.add('bg-accent', 'text-white');
+                        btn.classList.remove('bg-gray-200', 'text-gray-700');
+                    }
+                });
+                
+                renderProducts();
+                showToast(`Showing ${matchedCategory} products`);
+            } else {
+                // Filter products by name
+                filterProducts(query);
+            }
+        }
+
+        // Slider functionality
+        function initializeSlider() {
+            const slider = document.getElementById('heroSlider');
+            const dots = document.querySelectorAll('.slider-dot');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroSubtitle = document.getElementById('heroSubtitle');
+            
+            // Update active dot and content
+            function updateSlide() {
+                dots.forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.add('bg-opacity-100');
+                        dot.classList.remove('bg-opacity-60');
+                    } else {
+                        dot.classList.add('bg-opacity-60');
+                        dot.classList.remove('bg-opacity-100');
+                    }
+                });
+
+                // Update text content
+                heroTitle.textContent = heroSlides[currentSlide].title;
+                heroSubtitle.textContent = heroSlides[currentSlide].subtitle;
+            }
+
+            // Go to slide
+            function goToSlide(slideIndex) {
+                currentSlide = slideIndex;
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                updateSlide();
+            }
+
+            // Next slide
+            document.getElementById('nextSlide').addEventListener('click', function() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                goToSlide(currentSlide);
+            });
+
+            // Previous slide
+            document.getElementById('prevSlide').addEventListener('click', function() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                goToSlide(currentSlide);
+            });
+
+            // Dot navigation
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    goToSlide(index);
+                });
+            });
+
+            // Auto-play
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                goToSlide(currentSlide);
+            }, 5000);
+
+            // Initialize
+            updateSlide();
+        }
+
+        // Auth functions
+        function openAuthModal() {
+            updateAuthModal();
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+            document.getElementById('authForm').reset();
+        }
+
+        function updateAuthModal() {
+            const title = document.getElementById('authTitle');
+            const nameField = document.getElementById('nameField');
+            const submitBtn = document.getElementById('authSubmit');
+            const toggleBtn = document.getElementById('toggleAuth');
+
+            if (isSignUp) {
+                title.textContent = 'Sign Up';
+                nameField.classList.remove('hidden');
+                submitBtn.textContent = 'Sign Up';
+                toggleBtn.textContent = 'Already have an account? Sign In';
+            } else {
+                title.textContent = 'Sign In';
+                nameField.classList.add('hidden');
+                submitBtn.textContent = 'Sign In';
+                toggleBtn.textContent = "Don't have an account? Sign Up";
+            }
+        }
+
+        function handleAuth() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const fullName = document.getElementById('fullName').value;
+
+            if (isSignUp) {
+                if (!fullName) {
+                    showToast('Please enter your full name');
+                    return;
+                }
+                // Simulate sign up
+                currentUser = { email, name: fullName };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showToast(`Welcome ${fullName}! Account created successfully.`);
+            } else {
+                // Simulate sign in
+                currentUser = { email, name: email.split('@')[0] };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showToast(`Welcome back ${currentUser.name}!`);
+            }
+
+            updateUserUI();
+            closeAuthModal();
+        }
+
+        function updateUserUI() {
+            const signInBtn = document.getElementById('signInBtn');
+            const signUpBtn = document.getElementById('signUpBtn');
+            const userMenu = document.getElementById('userMenu');
+            const userName = document.getElementById('userName');
+
+            if (currentUser) {
+                signInBtn.classList.add('hidden');
+                signUpBtn.classList.add('hidden');
+                userMenu.classList.remove('hidden');
+                userName.textContent = currentUser.name;
+            } else {
+                signInBtn.classList.remove('hidden');
+                signUpBtn.classList.remove('hidden');
+                userMenu.classList.add('hidden');
+            }
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = currentCategory === 'all' ? products : products.filter(p => p.category === currentCategory);
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden group cursor-pointer transform hover:scale-105 transition-all" onclick="openProductModal(${product.id})">
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover" width="300" height="300" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 product-overlay opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-4">
+                            <button onclick="event.stopPropagation(); addToCart(${product.id})" class="bg-white text-accent px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                                Add to Cart
+                            </button>
+                            <button onclick="event.stopPropagation(); toggleFavorite(${product.id})" class="bg-white text-accent p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                <i data-lucide="${favorites.includes(product.id) ? 'heart-filled' : 'heart'}" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                        <p class="text-accent font-bold text-xl">$${product.price}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function filterProducts(query) {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.category.toLowerCase().includes(query)
+            );
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden group cursor-pointer transform hover:scale-105 transition-all" onclick="openProductModal(${product.id})">
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover" width="300" height="300" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 product-overlay opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-4">
+                            <button onclick="event.stopPropagation(); addToCart(${product.id})" class="bg-white text-accent px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                                Add to Cart
+                            </button>
+                            <button onclick="event.stopPropagation(); toggleFavorite(${product.id})" class="bg-white text-accent p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                <i data-lucide="${favorites.includes(product.id) ? 'heart-filled' : 'heart'}" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                        <p class="text-accent font-bold text-xl">$${product.price}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalImage').src = product.image;
+            document.getElementById('modalImage').alt = product.name;
+            document.getElementById('modalDescription').textContent = product.description;
+            document.getElementById('modalPrice').textContent = `$${product.price}`;
+            document.getElementById('quantity').value = 1;
+
+            document.getElementById('addToCartModal').onclick = () => {
+                const qty = parseInt(document.getElementById('quantity').value);
+                addToCart(productId, qty);
+                closeModal();
+            };
+
+            document.getElementById('addToFavModal').onclick = () => {
+                toggleFavorite(productId);
+                closeModal();
+            };
+
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function addToCart(productId, quantity = 1) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ ...product, quantity });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast('Product added to cart successfully!');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+            showToast('Product removed from cart');
+        }
+
+        function toggleFavorite(productId) {
+            if (favorites.includes(productId)) {
+                favorites = favorites.filter(id => id !== productId);
+            } else {
+                favorites.push(productId);
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavCount();
+            renderProducts();
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const countEl = document.getElementById('cartCount');
+            if (count > 0) {
+                countEl.textContent = count;
+                countEl.classList.remove('hidden');
+            } else {
+                countEl.classList.add('hidden');
+            }
+        }
+
+        function updateFavCount() {
+            const count = favorites.length;
+            const countEl = document.getElementById('favCount');
+            if (count > 0) {
+                countEl.textContent = count;
+                countEl.classList.remove('hidden');
+            } else {
+                countEl.classList.add('hidden');
+            }
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Your cart is empty</p>';
+                cartTotal.textContent = '$0.00';
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-4 mb-4 pb-4 border-b">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
+                    <div class="flex-1">
+                        <h4 class="font-semibold">${item.name}</h4>
+                        <p class="text-gray-600">$${item.price} x ${item.quantity}</p>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-full');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-full');
+            }, 3000);
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
